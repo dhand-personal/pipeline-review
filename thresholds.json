@@ -1,0 +1,102 @@
+{
+ "_comment": "Every number the analysis uses lives here. Change a threshold here, never in code.",
+ "history": {
+  "max_created_after_close_share": 0.2,
+  "window_days": 365,
+  "min_closed_deals": 10,
+  "outlier_min_won": 5
+ },
+ "forecast": {
+  "commit_labels": [
+   "Commit",
+   "Closed"
+  ],
+  "upside_labels": [
+   "Best Case",
+   "Likely"
+  ],
+  "min_population": 0.5
+ },
+ "book": {
+  "past_due_share_warning": 0.3,
+  "uncategorized_share_stop": 0.2,
+  "retention_base_multiple": 10
+ },
+ "concentration": {
+  "min_deals": 5,
+  "top_n": [
+   1,
+   3,
+   5
+  ],
+  "expected_single_deal_share": 0.5
+ },
+ "movement": {
+  "top_movers": 5,
+  "repeat_push_min": 2
+ },
+ "reliability": {
+  "early_stage_position": 0.5,
+  "stale_activity_days": 21,
+  "min_population": 0.5,
+  "min_commit_deals_for_rate": 5,
+  "example_deals": 5
+ },
+ "airtime": {
+  "big_share_of_gap": 0.15,
+  "big_share_of_open": 0.1,
+  "max_discuss": 5,
+  "min_days_to_close": 3,
+  "close_soon_days": 30,
+  "outlier_share_of_open": 0.5
+ },
+ "shape": {
+  "back_loaded_share": 0.5,
+  "back_loaded_days": 30,
+  "min_deals": 3,
+  "age_multiple": 2.0
+ },
+ "themes": {
+  "min_slice_n": 8,
+  "cluster_min_flagged": 4,
+  "cluster_min_deals": 3,
+  "cluster_share": 0.5,
+  "cluster_lift": 1.5,
+  "max_clusters": 5,
+  "max_reasons": 5
+ },
+ "lookahead": {
+  "top_deals": 5
+ },
+ "handoff": {
+  "max_deals": 5,
+  "max_questions": 3
+ },
+ "creation": {},
+ "trend": {
+  "min_snapshots": 3,
+  "max_rows": 8
+ },
+ "slippage": {
+  "min_age_days": 21,
+  "min_deals": 8
+ },
+ "commit_history": {
+  "min_deals": 5
+ },
+ "stage_rates": {
+  "min_resolved": 5
+ },
+ "track_record": {
+  "min_days_before_end": 14,
+  "max_periods": 4,
+  "min_periods_for_bias": 2
+ },
+ "chance": {
+  "min_open_deals": 3,
+  "sims": 20000,
+  "seed": 2026,
+  "interval_z": 1.2816,
+  "round_to_pct": 5
+ }
+}

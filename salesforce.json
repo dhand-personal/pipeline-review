@@ -1,0 +1,61 @@
+{
+ "crm": "salesforce",
+ "_note": "Starting point. Verify every field against the real org in the first-run mapping. Add stage_map entries (label, order, kind) after running normalize.py --discover. Many orgs use custom fields for forecast category or deal type.",
+ "fields": {
+  "deal_id": "Id",
+  "name": "Name",
+  "owner": "Owner.Name",
+  "stage": "StageName",
+  "amount": "Amount",
+  "close_date": "CloseDate",
+  "created_date": "CreatedDate",
+  "closed_date": "CloseDate",
+  "forecast_category": "ForecastCategoryName",
+  "last_activity_date": "LastActivityDate",
+  "next_step": "NextStep",
+  "stage_entered_date": "LastStageChangeDate",
+  "source": "LeadSource",
+  "currency": "CurrencyIsoCode",
+  "account": "Account.Name",
+  "probability": "Probability"
+ },
+ "status_rule": {
+  "type": "flags",
+  "closed_field": "IsClosed",
+  "won_field": "IsWon"
+ },
+ "category_rules": {
+  "rules": [
+   {
+    "field": "Type",
+    "equals": [
+     "New Business",
+     "New Customer",
+     "New Logo"
+    ],
+    "category": "new"
+   },
+   {
+    "field": "Type",
+    "equals": [
+     "Existing Business",
+     "Upsell",
+     "Cross-sell",
+     "Expansion",
+     "Add-On"
+    ],
+    "category": "expansion"
+   },
+   {
+    "field": "Type",
+    "equals": [
+     "Renewal"
+    ],
+    "category": "renewal"
+   }
+  ],
+  "default": null
+ },
+ "stage_map": {},
+ "extra_fields": {}
+}

@@ -1,0 +1,41 @@
+{
+ "crm": "pipedrive",
+ "_note": "Starting point; not tested against a live Pipedrive account. Pipedrive has no built-in deal type, so category usually comes from a custom field, a label, or the pipeline. Stage is stage_id, so map each ID.",
+ "fields": {
+  "deal_id": "id",
+  "name": "title",
+  "owner": "user_id",
+  "stage": "stage_id",
+  "amount": "value",
+  "close_date": "expected_close_date",
+  "created_date": "add_time",
+  "closed_date": "close_time",
+  "last_activity_date": "last_activity_date",
+  "next_step_date": "next_activity_date",
+  "stage_entered_date": "stage_change_time",
+  "currency": "currency",
+  "account": "org_name",
+  "lost_reason": "lost_reason",
+  "probability": "probability",
+  "pipeline": "pipeline_id"
+ },
+ "status_rule": {
+  "type": "value",
+  "field": "status",
+  "open": [
+   "open"
+  ],
+  "won": [
+   "won"
+  ],
+  "lost": [
+   "lost"
+  ]
+ },
+ "category_rules": {
+  "rules": [],
+  "default": "new"
+ },
+ "stage_map": {},
+ "extra_fields": {}
+}

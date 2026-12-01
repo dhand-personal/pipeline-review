@@ -1,0 +1,64 @@
+{
+ "crm": "csv",
+ "_note": "For pasted or exported data. Rename the right-hand values to match the column headers in the file. Dates default to ISO, then month/day/year; set date_format (for example %d/%m/%Y) if the export differs.",
+ "fields": {
+  "deal_id": "Deal ID",
+  "name": "Deal Name",
+  "owner": "Owner",
+  "stage": "Stage",
+  "amount": "Amount",
+  "close_date": "Close Date",
+  "created_date": "Created Date",
+  "forecast_category": "Forecast Category",
+  "last_activity_date": "Last Activity Date",
+  "next_step": "Next Step",
+  "currency": "Currency"
+ },
+ "status_rule": {
+  "type": "value",
+  "field": "Status",
+  "open": [
+   "open"
+  ],
+  "won": [
+   "won",
+   "closed won"
+  ],
+  "lost": [
+   "lost",
+   "closed lost"
+  ]
+ },
+ "category_rules": {
+  "rules": [
+   {
+    "field": "Type",
+    "equals": [
+     "Renewal"
+    ],
+    "category": "renewal"
+   },
+   {
+    "field": "Type",
+    "equals": [
+     "Upsell",
+     "Expansion",
+     "Cross-sell"
+    ],
+    "category": "expansion"
+   },
+   {
+    "field": "Type",
+    "equals": [
+     "New",
+     "New Business",
+     "New Logo"
+    ],
+    "category": "new"
+   }
+  ],
+  "default": null
+ },
+ "stage_map": {},
+ "extra_fields": {}
+}

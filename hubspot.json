@@ -1,0 +1,60 @@
+{
+ "crm": "hubspot",
+ "_note": "Starting point. HubSpot stage values are internal IDs, not labels: map each ID. Forecast category fields vary by portal and are sometimes empty; confirm which one the team maintains. Renewals are often a separate pipeline, so a pipeline-based category rule may be needed.",
+ "fields": {
+  "deal_id": "hs_object_id",
+  "name": "dealname",
+  "owner": "hubspot_owner_id",
+  "stage": "dealstage",
+  "amount": "amount",
+  "amount_home": "amount_in_home_currency",
+  "close_date": "closedate",
+  "created_date": "createdate",
+  "closed_date": "closedate",
+  "forecast_category": "hs_manual_forecast_category",
+  "last_activity_date": "notes_last_updated",
+  "next_step": "hs_next_step",
+  "stage_entered_date": "hs_v2_date_entered_current_stage",
+  "currency": "deal_currency_code",
+  "pipeline": "pipeline",
+  "probability": "hs_deal_stage_probability"
+ },
+ "status_rule": {
+  "type": "flags",
+  "closed_field": "hs_is_closed",
+  "won_field": "hs_is_closed_won"
+ },
+ "category_rules": {
+  "rules": [
+   {
+    "field": "dealtype",
+    "equals": [
+     "newbusiness",
+     "New Business"
+    ],
+    "category": "new"
+   },
+   {
+    "field": "dealtype",
+    "equals": [
+     "existingbusiness",
+     "Existing Business",
+     "Upsell",
+     "Cross-sell",
+     "Expansion"
+    ],
+    "category": "expansion"
+   },
+   {
+    "field": "dealtype",
+    "equals": [
+     "Renewal"
+    ],
+    "category": "renewal"
+   }
+  ],
+  "default": null
+ },
+ "stage_map": {},
+ "extra_fields": {}
+}
